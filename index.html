@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CCG – Tokyo Ghoul ügyirat</title>
+<meta name="claude:search" content="Tokyo Ghoul rajongói oldal CCG-ügyirat formában: a sorozat története, szereplők személyi lapjai, ghoulok és a CCG, érdekességek, évadok és kvíz kihallgatás formában. Írógépes, papíros, aktaszerű dizájn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --desk: #141311;
+  --paper: #d8cfbb;
+  --paper-2: #c9bea5;
+  --ink: #1a1714;
+  --dim: #6b6255;
+  --stamp: #9b1c1c;
+  --tape: rgba(214, 200, 158, .55);
+  --type: 'Special Elite', 'Courier New', monospace;
+  --body: 'Courier Prime', 'Courier New', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--stamp); outline-offset: 3px; }
+.hidden { display: none !important; }
+
+/* ---------- Háttér: zuhanó akták ---------- */
+#fall { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.scrap { position: absolute; top: 0; left: 0; will-change: transform; pointer-events: none; }
+
+/* ---------- Fülek (navigáció) ---------- */
+.tabs {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: calc(.6rem + env(safe-area-inset-top, 0px)) 4% 0;
+  background: linear-gradient(var(--desk) 70%, transparent);
+  transition: padding .3s;
+}
+.logo {
+  font-family: var(--type);
+  font-size: 1.2rem;
+  color: var(--paper);
+  text-decoration: none;
+  letter-spacing: .08em;
+  padding: .4rem .9rem;
+  background: var(--paper-2);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  margin-bottom: 0;
+}
+.logo small { font-size: .7rem; color: var(--dim); margin-left: .3rem; }
+#nav { display: flex; gap: .3rem; }
+#nav a {
+  padding: .45rem .75rem .35rem;
+  background: #2a2722;
+  color: #a79d8a;
+  font-size: .72rem;
+  text-decoration: none;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  border-top: 2px solid #3d382f;
+  transition: background .25s, color .25s, transform .25s;
+  transform-origin: bottom;
+}
+#nav a:hover, #nav a.active { background: var(--paper); color: var(--ink); transform: translateY(-3px); }
+#nav a.active { border-top-color: var(--stamp); }
+.menu-btn {
+  display: none;
+  background: var(--paper-2);
+  border: 0;
+  padding: .5rem .8rem;
+  font-family: var(--type);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* ---------- Papírlapok ---------- */
+.sheet {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .08), transparent 40%),
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(90, 70, 40, .08) 27px 28px),
+    var(--paper);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 14px 30px rgba(0, 0, 0, .55);
+  padding: 2.4rem 2.2rem;
+}
+.sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 80% 20%, rgba(120, 80, 30, .12), transparent 60%);
+}
+.typed { font-family: var(--type); }
+.tape {
+  position: absolute;
+  top: -12px; left: 50%;
+  width: 120px; height: 26px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: var(--tape);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+  z-index: 2;
+}
+
+/* Bélyegző */
+.stamp {
+  position: absolute;
+  z-index: 3;
+  font-family: var(--type);
+  font-size: 1.6rem;
+  letter-spacing: .18em;
+  color: var(--stamp);
+  border: 4px double var(--stamp);
+  padding: .2rem .7rem;
+  opacity: .82;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  text-transform: uppercase;
+}
+.stamp.tilt-a { transform: rotate(-9deg); }
+.stamp.tilt-b { transform: rotate(6deg); }
+
+/* ---------- Szekciók ---------- */
+section { position: relative; z-index: 1; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 5%; }
+.section { padding: 6rem 0 2rem; }
+.doc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: .5rem;
+  margin-bottom: 2rem;
+}
+.doc-head h2 {
+  font-family: var(--type);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: .02em;
+}
+.doc-head code { font-family: var(--body); font-size: .8rem; color: var(--dim); }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ---------- HERO: borítólap ---------- */
+.hero { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 7rem 5% 4rem; }
+.cover { width: min(760px, 100%); padding: 3rem 2.6rem 2.6rem; transform: rotate(-.6deg); animation: slide 1.1s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes slide { from { opacity: 0; transform: translateY(60px) rotate(-3deg); } to { opacity: 1; transform: rotate(-.6deg); } }
+.cover .meta { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; font-family: var(--type); font-size: .95rem; margin-bottom: 2rem; }
+.cover .meta dt { color: var(--dim); }
+.cover .meta dd { border-bottom: 1px dashed var(--dim); padding: 0 .3rem; }
+.cover h1 {
+  font-family: var(--type);
+  font-weight: 400;
+  font-size: clamp(3.2rem, 11vw, 6.6rem);
+  line-height: .92;
+  letter-spacing: .01em;
+  margin-bottom: 1rem;
+}
+.cover h1 .struck { text-decoration: line-through; text-decoration-color: var(--stamp); text-decoration-thickness: 4px; }
+.cover .lead { font-size: 1.05rem; max-width: 560px; margin-bottom: 1.8rem; }
+.cover .lead b { background: linear-gradient(transparent 55%, rgba(155, 28, 28, .28) 55%); font-weight: 700; }
+.note-quote {
+  max-width: 540px;
+  margin: 0 0 2rem 1.2rem;
+  padding: .9rem 1.1rem;
+  background: #efe8d4;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .3);
+  transform: rotate(1.5deg);
+  font-style: italic;
+}
+.note-quote cite { display: block; margin-top: .4rem; font-size: .75rem; font-style: normal; color: var(--dim); }
+.actions { display: flex; flex-wrap: wrap; gap: .9rem; }
+.btn {
+  display: inline-block;
+  padding: .7rem 1.4rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--type);
+  font-size: 1rem;
+  letter-spacing: .06em;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.btn:hover { background: var(--stamp); transform: translateY(-2px); }
+.btn.alt { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+.btn.alt:hover { background: var(--ink); color: var(--paper); }
+.hero .stamp.big { top: 1.6rem; right: 1.4rem; font-size: 2rem; animation: thump .6s .9s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes thump { from { transform: rotate(-9deg) scale(1.9); opacity: 0; } to { transform: rotate(-9deg) scale(1); opacity: .82; } }
+
+/* ---------- Az ügy ---------- */
+.case-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem; align-items: start; }
+.case-grid p { margin-bottom: 1.1rem; font-size: 1rem; }
+.case-grid p:first-child::first-letter { font-family: var(--type); font-size: 3.6rem; float: left; line-height: .9; padding: .2rem .5rem 0 0; color: var(--stamp); }
+.margin-note {
+  padding: 1.4rem 1.3rem;
+  background: #efe8d4;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .3);
+  transform: rotate(-1.4deg);
+  font-family: var(--type);
+  font-size: .95rem;
+}
+.margin-note p { margin-bottom: .6rem; }
+.margin-note .sig { color: var(--dim); font-family: var(--body); font-style: italic; font-size: .85rem; }
+
+/* ---------- Személyi lapok ---------- */
+.files { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 2rem 1.6rem; }
+.file { padding: 1.6rem 1.4rem 1.4rem; transition: transform .4s ease, box-shadow .4s; }
+.file:nth-child(odd) { transform: rotate(-.8deg); }
+.file:nth-child(even) { transform: rotate(.7deg); }
+.file:hover { transform: rotate(0) translateY(-6px); box-shadow: 0 22px 36px rgba(0, 0, 0, .5); z-index: 2; }
+.photo {
+  height: 150px;
+  margin-bottom: 1rem;
+  background: repeating-linear-gradient(45deg, #b8ae97 0 6px, #a99f88 6px 12px);
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.photo::before {
+  content: "";
+  position: absolute;
+  width: 58px; height: 74px;
+  top: 22px;
+  border-radius: 40% 40% 45% 45%;
+  background: #6f665a;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .2) inset;
+}
+.photo::after {
+  content: "";
+  position: absolute;
+  bottom: -40px;
+  width: 120px; height: 90px;
+  border-radius: 50% 50% 0 0;
+  background: #4e473e;
+}
+.photo .no-pic {
+  position: absolute;
+  top: 12px; left: 10px;
+  font-family: var(--type);
+  font-size: .7rem;
+  color: var(--stamp);
+  border: 1px solid var(--stamp);
+  padding: 0 .35rem;
+  transform: rotate(-4deg);
+  background: rgba(239, 232, 212, .7);
+  z-index: 3;
+}
+.file h3 { font-family: var(--type); font-weight: 400; font-size: 1.5rem; line-height: 1.1; margin-bottom: .3rem; }
+.field { display: grid; grid-template-columns: 6.6rem 1fr; gap: .4rem; font-size: .88rem; padding: .18rem 0; border-bottom: 1px dotted rgba(26, 23, 20, .35); }
+.field dt { color: var(--dim); }
+.field dd { font-weight: 700; }
+.file p.remark { margin-top: .7rem; font-size: .9rem; font-style: italic; }
+.file.dead .photo { filter: grayscale(1) contrast(1.2); }
+.file .status-stamp { position: absolute; right: 1rem; bottom: 1rem; }
+
+/* ---------- Jegyzetek (tűzött cédulák) ---------- */
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2.2rem 1.6rem; }
+.pin-note {
+  position: relative;
+  padding: 2rem 1.3rem 1.4rem;
+  background: #e6dcc0;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .4);
+  transition: transform .35s ease;
+}
+.pin-note:nth-child(3n+1) { transform: rotate(-1.6deg); }
+.pin-note:nth-child(3n+2) { transform: rotate(1.2deg); background: #dcd3b3; }
+.pin-note:nth-child(3n) { transform: rotate(-.4deg); background: #ece4cb; }
+.pin-note:hover { transform: rotate(0) scale(1.02); }
+.pin-note::before {
+  content: "";
+  position: absolute;
+  top: 10px; left: 50%;
+  width: 14px; height: 14px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #d6d6d6, #6a6a6a 60%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .5);
+}
+.pin-note h3 { font-family: var(--type); font-weight: 400; font-size: 1.2rem; margin-bottom: .4rem; }
+.pin-note p { font-size: .9rem; }
+
+/* ---------- Ghoulok és CCG: jelentés ---------- */
+.report { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--ink); background: var(--paper); }
+.report > div { padding: 2rem 1.8rem; }
+.report > div + div { border-left: 2px solid var(--ink); }
+.report h3 { font-family: var(--type); font-weight: 400; font-size: 2rem; margin-bottom: .6rem; }
+.report .sub { font-size: .8rem; color: var(--dim); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 1rem; }
+.report ul { list-style: none; }
+.report li { padding: .55rem 0; border-bottom: 1px dotted rgba(26, 23, 20, .4); font-size: .93rem; }
+.report li b { color: var(--stamp); }
+.report .verdict { margin-top: 1.2rem; font-family: var(--type); font-size: 1.1rem; }
+.report .verdict mark { background: none; color: var(--stamp); text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* ---------- Bizonyítékok: galéria ---------- */
+.evidence { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem 1.2rem; }
+.item {
+  position: relative;
+  padding: 1rem 1rem 0.9rem;
+  background: #efe8d4;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .4);
+  transition: transform .4s ease;
+}
+.item:nth-child(odd) { transform: rotate(-1deg); }
+.item:nth-child(even) { transform: rotate(1.1deg); }
+.item:hover { transform: rotate(0) scale(1.03); z-index: 2; }
+.item .art { position: relative; height: 170px; overflow: hidden; transition: filter .4s; }
+.item:hover .art { filter: contrast(1.15) brightness(1.08); }
+.item .label { margin-top: .6rem; font-family: var(--type); font-size: .85rem; color: var(--ink); }
+.item .label small { display: block; color: var(--dim); font-family: var(--body); font-size: .72rem; }
+.item .art-coffee {
+  background:
+    radial-gradient(circle at 40% 55%, rgba(82, 46, 24, .9) 0 26%, rgba(82, 46, 24, .25) 30%, transparent 40%),
+    radial-gradient(circle at 70% 30%, rgba(60, 34, 18, .4) 0 8%, transparent 9%),
+    #e7dcc2;
+}
+.item .art-eye {
+  background:
+    radial-gradient(circle at 50% 50%, var(--stamp) 0 13%, #2a0505 14% 20%, transparent 21%),
+    radial-gradient(ellipse 48% 26% at 50% 50%, #241f1a 0 99%, transparent 100%),
+    #cfc4a8;
+}
+.item .art-kagune {
+  background:
+    repeating-conic-gradient(from 0deg at 50% 60%, rgba(60, 20, 20, .85) 0 2deg, transparent 2deg 20deg),
+    #d4c9ae;
+}
+.item .art-map {
+  background:
+    linear-gradient(90deg, transparent 49.5%, rgba(155, 28, 28, .6) 50%, transparent 50.5%),
+    linear-gradient(0deg, transparent 49.5%, rgba(40, 35, 28, .35) 50%, transparent 50.5%),
+    repeating-linear-gradient(20deg, transparent 0 18px, rgba(40, 35, 28, .25) 18px 19px),
+    #d8cdb0;
+}
+.item .tape { width: 76px; height: 22px; top: -10px; }
+.item .circle {
+  position: absolute;
+  inset: 22% 26% 18% 20%;
+  border: 2px solid var(--stamp);
+  border-radius: 50%;
+  transform: rotate(-12deg);
+  opacity: .8;
+}
+
+/* ---------- Évadok: ügynapló ---------- */
+.log { list-style: none; border-left: 2px solid var(--ink); padding-left: 1.5rem; max-width: 780px; }
+.log li { position: relative; margin-bottom: 2rem; padding: .8rem 1rem; background: var(--paper); box-shadow: 0 4px 10px rgba(0, 0, 0, .3); }
+.log li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.5rem - 7px);
+  top: 1.2rem;
+  width: 12px; height: 12px;
+  background: var(--stamp);
+  transform: rotate(45deg);
+}
+.log .date { font-family: var(--type); font-size: .85rem; color: var(--stamp); letter-spacing: .05em; }
+.log strong { display: block; font-family: var(--type); font-weight: 400; font-size: 1.25rem; margin: .15rem 0 .3rem; }
+.log span { font-size: .92rem; }
+.arcs-head { font-family: var(--type); font-weight: 400; font-size: 1.6rem; margin: 3rem 0 1rem; }
+.arcs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .8rem; list-style: none; }
+.arcs li { padding: .8rem 1rem; background: #efe8d4; border-left: 4px solid var(--stamp); font-size: .92rem; transition: transform .25s; }
+.arcs li:hover { transform: translateX(6px); }
+
+/* ---------- Kihallgatás: kvíz ---------- */
+.interrogation { max-width: 760px; margin: 0 auto; padding: 2.6rem 2.2rem; background: var(--paper); box-shadow: 0 16px 34px rgba(0, 0, 0, .55); }
+.interrogation .q-ask { font-family: var(--type); font-size: 1.7rem; text-align: center; margin-bottom: .6rem; }
+.interrogation .note { text-align: center; margin-bottom: 1.4rem; color: var(--dim); }
+.choice-row { display: flex; flex-wrap: wrap; gap: .9rem; justify-content: center; }
+.progress { height: 6px; border: 2px solid var(--ink); margin-bottom: 1.4rem; }
+.progress-bar { height: 100%; width: 0; background: var(--ink); transition: width .5s ease; }
+.q-count { font-family: var(--type); font-size: .9rem; color: var(--dim); margin-bottom: .4rem; }
+.q-text { font-family: var(--type); font-weight: 400; font-size: 1.35rem; line-height: 1.3; margin-bottom: 1.2rem; }
+.options { display: grid; gap: .6rem; }
+.option {
+  width: 100%;
+  text-align: left;
+  padding: .85rem 1rem;
+  background: #efe8d4;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: .95rem;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.option:not(:disabled):hover { background: #fff8e4; transform: translateX(4px); }
+.option:disabled { cursor: default; }
+.option.correct { background: #d9e6cf; border-color: #2d5a2a; }
+.option.wrong { background: #ecd2d0; border-color: var(--stamp); }
+.feedback { min-height: 1.6rem; margin: .8rem 0; font-weight: 700; }
+.feedback.good { color: #2d5a2a; }
+.feedback.bad { color: var(--stamp); }
+.result { text-align: center; }
+.result h3 { font-family: var(--type); font-weight: 400; font-size: 2rem; }
+.result .score { font-family: var(--type); font-size: 4.5rem; color: var(--stamp); line-height: 1.1; margin: .4rem 0; }
+.result p { margin-bottom: 1.2rem; }
+.recommend h3 { font-family: var(--type); font-weight: 400; font-size: 1.9rem; margin-bottom: .8rem; }
+.recommend p { margin-bottom: .9rem; }
+
+/* ---------- Lezárás ---------- */
+.footer { position: relative; z-index: 1; padding: 4rem 5% 3rem; text-align: center; color: #9b9283; font-size: .9rem; }
+.footer .closed {
+  display: inline-block;
+  font-family: var(--type);
+  font-size: 1.6rem;
+  letter-spacing: .2em;
+  color: var(--stamp);
+  border: 4px double var(--stamp);
+  padding: .2rem 1rem;
+  transform: rotate(-4deg);
+  margin-bottom: 1.2rem;
+  opacity: .85;
+}
+.footer strong { color: var(--paper); font-weight: 700; }
+
+/* ---------- Reszponzív ---------- */
+@media (max-width: 1000px) {
+  .evidence { grid-template-columns: repeat(2, 1fr); }
+  .case-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .menu-btn { display: block; }
+  #nav {
+    position: fixed;
+    top: 0; right: -100%;
+    width: 72%; height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    gap: .6rem;
+    padding: 2rem;
+    background: var(--desk);
+    border-left: 3px solid var(--stamp);
+    transition: right .4s ease;
+  }
+  #nav.open { right: 0; }
+  #nav a { font-size: .95rem; width: 100%; text-align: left; transform: none !important; }
+  .report { grid-template-columns: 1fr; }
+  .report > div + div { border-left: 0; border-top: 2px solid var(--ink); }
+}
+@media (max-width: 560px) {
+  .sheet { padding: 1.8rem 1.2rem; }
+  .cover { padding: 2.2rem 1.3rem; }
+  .cover .meta { grid-template-columns: 1fr; gap: 0; }
+  .evidence { grid-template-columns: 1fr; }
+  .interrogation { padding: 1.6rem 1.1rem; }
+  .q-text { font-size: 1.15rem; }
+  .hero .stamp.big { font-size: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="fall" aria-hidden="true"></div>
+
+<header class="tabs" id="top">
+  <a href="#home" class="logo">CCG<small>ügyirat</small></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Fülek</button>
+  <nav id="nav" aria-label="Fő navigáció">
+    <a href="#home">Borító</a>
+    <a href="#case">Az ügy</a>
+    <a href="#files">Személyi lapok</a>
+    <a href="#notes">Jegyzetek</a>
+    <a href="#report">Jelentés</a>
+    <a href="#evidence">Bizonyítékok</a>
+    <a href="#log">Ügynapló</a>
+    <a href="#quiz">Kihallgatás</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- BORÍTÓ -->
+  <section id="home" class="hero">
+    <article class="sheet cover">
+      <div class="tape"></div>
+      <dl class="meta typed">
+        <dt>Ügyszám</dt><dd>TG-√A-0001</dd>
+        <dt>Tárgy</dt><dd>Tokyo Ghoul</dd>
+        <dt>Helyszín</dt><dd>Tokió, Anteiku környéke</dd>
+        <dt>Állapot</dt><dd>nyitott</dd>
+      </dl>
+      <h1 class="typed">TOKYO<br>GHOUL</h1>
+      <p class="lead">Egy város, ahol az emberek mellett ghoulok élnek. A CCG nyilvántartja őket, mi pedig <b>azt próbáljuk megérteni, mi történik közben</b>.</p>
+      <blockquote class="note-quote">
+        „Ha a világ szörnyeteggé tesz, nem kell azzá válnod.”
+        <cite>Rajongói idézet a sorozat szellemében</cite>
+      </blockquote>
+      <div class="actions">
+        <a href="#case" class="btn">Ügy megnyitása</a>
+        <a href="#quiz" class="btn alt">Kihallgatás</a>
+      </div>
+      <div class="stamp big tilt-a" aria-hidden="true">Bizalmas</div>
+    </article>
+  </section>
+
+  <!-- AZ ÜGY -->
+  <section id="case" class="section">
+    <div class="wrap">
+      <div class="doc-head reveal">
+        <h2>Az ügy</h2>
+        <code>Összefoglaló, 1. oldal</code>
+      </div>
+      <div class="case-grid">
+        <div class="sheet reveal">
+          <p>A Tokyo Ghoul egy olyan Tokióban játszódik, ahol az emberek mellett ghoulok élnek: lények, akik emberhúsból táplálkoznak. A főszereplő Kaneki Ken egyetemista, akit egy baleset után ghoullá alakítanak át.</p>
+          <p>Ezzel egyik pillanatról a másikra az ő ügye is a CCG nyilvántartásába kerül. Kaneki két világ között vergődik, és azon dolgozik, hogy megtalálja a helyét.</p>
+          <p>A sorozat a kontrasztra épül: csendes kávézós hétköznapok és véres harcok váltakoznak, a lelki vívódás pedig végig a középpontban marad.</p>
+          <div class="stamp tilt-b" style="position:absolute;right:1.2rem;bottom:1rem;font-size:1.1rem" aria-hidden="true">Aktív</div>
+        </div>
+        <aside class="margin-note reveal">
+          <p>Az igazi szörnyeteg nem a szörny, hanem az, aki már nem akar ember lenni.</p>
+          <p class="sig">— rajongói értelmezés, a jegyzetfüzetből</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SZEMÉLYI LAPOK -->
+  <section id="files" class="section">
+    <div class="wrap">
+      <div class="doc-head reveal">
+        <h2>Személyi lapok</h2>
+        <code>Érintettek, 6 lap</code>
+      </div>
+      <div class="files">
+
+        <article class="sheet file reveal">
+          <div class="tape"></div>
+          <div class="photo"><span class="no-pic">NINCS KÉP</span></div>
+          <h3>Kaneki Ken</h3>
+          <dl>
+            <div class="field"><dt>Besorolás</dt><dd>Főalany</dd></div>
+            <div class="field"><dt>Státusz</dt><dd>Átalakult, megfigyelés alatt</dd></div>
+            <div class="field"><dt>Foglalkozás</dt><dd>Egyetemista</dd></div>
+          </dl>
+          <p class="remark">Az emberségét próbálja megőrizni, és ebben egyre nehezebben marad egyedül.</p>
+          <div class="stamp tilt-a status-stamp" style="font-size:.9rem" aria-hidden="true">Figyelés</div>
+        </article>
+
+        <article class="sheet file reveal">
+          <div class="tape"></div>
+          <div class="photo"><span class="no-pic">NINCS KÉP</span></div>
+          <h3>Touka Kirishima</h3>
+          <dl>
+            <div class="field"><dt>Besorolás</dt><dd>Kapcsolt személy</dd></div>
+            <div class="field"><dt>Helyszín</dt><dd>Anteiku kávézó</dd></div>
+            <div class="field"><dt>Státusz</dt><dd>Aktív</dd></div>
+          </dl>
+          <p class="remark">Erős és hűséges. Kaneki egyik legfontosabb támasza a sötét napokban.</p>
+        </article>
+
+        <article class="sheet file reveal">
+          <div class="tape"></div>
+          <div class="photo"><span class="no-pic">NINCS KÉP</span></div>
+          <h3>Rize Kamishiro</h3>
+          <dl>
+            <div class="field"><dt>Besorolás</dt><dd>Kezdeti eset</dd></div>
+            <div class="field"><dt>Kapcsolat</dt><dd>Kaneki</dd></div>
+            <div class="field"><dt>Státusz</dt><dd>Nyitott kérdés</dd></div>
+          </dl>
+          <p class="remark">Szerepe a történet indulásánál döntő, és a rejtélye még nincs lezárva.</p>
+        </article>
+
+        <article class="sheet file reveal">
+          <div class="tape"></div>
+          <div class="photo"><span class="no-pic">NINCS KÉP</span></div>
+          <h3>Hideyoshi „Hide” Nagachika</h3>
+          <dl>
+            <div class="field"><dt>Besorolás</dt><dd>Civil</dd></div>
+            <div class="field"><dt>Kapcsolat</dt><dd>Kaneki legjobb barátja</dd></div>
+            <div class="field"><dt>Státusz</dt><dd>Nem gyanúsított</dd></div>
+          </dl>
+          <p class="remark">Vidám és lojális, a hétköznapok fényét képviseli az aktában.</p>
+        </article>
+
+        <article class="sheet file reveal">
+          <div class="tape"></div>
+          <div class="photo"><span class="no-pic">NINCS KÉP</span></div>
+          <h3>Kishō Arima</h3>
+          <dl>
+            <div class="field"><dt>Besorolás</dt><dd>CCG, speciális osztály</dd></div>
+            <div class="field"><dt>Állomány</dt><dd>Nyomozó</dd></div>
+            <div class="field"><dt>Státusz</dt><dd>Veszélyes ellenfél</dd></div>
+          </dl>
+          <p class="remark">Múltja és személyisége tele van titkokkal, amelyeket a jelentések nem írnak le.</p>
+        </article>
+
+        <article class="sheet file reveal dead">
+          <div class="tape"></div>
+          <div class="photo"><span class="no-pic">NINCS KÉP</span></div>
+          <h3>Juuzou Suzuya</h3>
+          <dl>
+            <div class="field"><dt>Besorolás</dt><dd>CCG, nyomozó</dd></div>
+            <div class="field"><dt>Modor</dt><dd>Játékos, gyermeki</dd></div>
+            <div class="field"><dt>Státusz</dt><dd>Nyugtalanító</dd></div>
+          </dl>
+          <p class="remark">Játékos viselkedése mögött olyan sötétség rejtőzik, amit a nyilvántartás nem tud megfogni.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- JEGYZETEK -->
+  <section id="notes" class="section">
+    <div class="wrap">
+      <div class="doc-head reveal">
+        <h2>Jegyzetek</h2>
+        <code>Tűzött cédulák a táblán</code>
+      </div>
+      <div class="notes">
+        <div class="pin-note reveal">
+          <h3>A manga szerzője</h3>
+          <p>Sui Ishida írta és rajzolta a mangát, amely a Weekly Young Jump magazinban jelent meg 2011-től.</p>
+        </div>
+        <div class="pin-note reveal">
+          <h3>Az anime stúdiója</h3>
+          <p>Az első évadot a Pierrot készítette, és a sorozat nyomasztó hangulatát erősen hangsúlyozta.</p>
+        </div>
+        <div class="pin-note reveal">
+          <h3>A vörös szem</h3>
+          <p>A ghoulok vörösre váltó szeme a sorozat egyik legikonikusabb képi eleme: az éhséget és a harcot jelképezi.</p>
+        </div>
+        <div class="pin-note reveal">
+          <h3>Két arc</h3>
+          <p>A kávézós jelenetek és a véres harcok váltakozása a sorozat egyik ismertetőjele lett.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JELENTÉS: GHOULOK ÉS CCG -->
+  <section id="report" class="section">
+    <div class="wrap">
+      <div class="doc-head reveal">
+        <h2>Jelentés</h2>
+        <code>Két fél, egy város</code>
+      </div>
+      <div class="report reveal">
+        <div>
+          <h3>Ghoulok</h3>
+          <p class="sub">Az érintett populáció</p>
+          <ul>
+            <li><b>Megjelenés:</b> emberi, a különbség a szemben van</li>
+            <li><b>Táplálkozás:</b> emberhús</li>
+            <li><b>Képesség:</b> kagune, a test-részekből kinövő fegyver</li>
+            <li><b>Jel:</b> vörösre váltó szem az éhségnél és a harcnál</li>
+          </ul>
+          <p class="verdict">Az ellenőrzés <mark>nem teljes</mark>.</p>
+        </div>
+        <div>
+          <h3>CCG</h3>
+          <p class="sub">Az üldöző szervezet</p>
+          <ul>
+            <li><b>Neve:</b> Commission of Counter Ghoul</li>
+            <li><b>Feladat:</b> a ghoulok felkutatása és megsemmisítése</li>
+            <li><b>Állomány:</b> nyomozók, speciális osztályok</li>
+            <li><b>Probléma:</b> a belső ellentmondások egyre láthatóbbak</li>
+          </ul>
+          <p class="verdict">A hatékonyság <mark>vitatott</mark>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIZONYÍTÉKOK -->
+  <section id="evidence" class="section">
+    <div class="wrap">
+      <div class="doc-head reveal">
+        <h2>Bizonyítékok</h2>
+        <code>Fotók és tárgyak, jelzett darabok</code>
+      </div>
+      <div class="evidence">
+        <figure class="item reveal">
+          <div class="tape"></div>
+          <div class="art art-coffee"></div>
+          <figcaption class="label">A kávé foltja<small>A-01, az Anteiku asztalán</small></figcaption>
+        </figure>
+        <figure class="item reveal">
+          <div class="tape"></div>
+          <div class="art art-eye"></div>
+          <figcaption class="label">A vörös tekintet<small>A-02, a helyszínről</small></figcaption>
+        </figure>
+        <figure class="item reveal">
+          <div class="tape"></div>
+          <div class="art art-kagune"></div>
+          <figcaption class="label">A kagune vázlata<small>A-03, nyomozói rajz</small></figcaption>
+        </figure>
+        <figure class="item reveal">
+          <div class="tape"></div>
+          <div class="art art-map"><div class="circle"></div></div>
+          <figcaption class="label">Térkép, Tokió<small>A-04, bekarikázott pontok</small></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉVADOK: ÜGYNAPLÓ -->
+  <section id="log" class="section">
+    <div class="wrap">
+      <div class="doc-head reveal">
+        <h2>Ügynapló</h2>
+        <code>Évadok és fontos események</code>
+      </div>
+      <ol class="log">
+        <li class="reveal">
+          <div class="date">2014</div>
+          <strong>Tokyo Ghoul, 1. évad</strong>
+          <span>Kaneki átalakulása és belépése a ghoulok titkos világába.</span>
+        </li>
+        <li class="reveal">
+          <div class="date">2015</div>
+          <strong>Tokyo Ghoul √A, 2. évad</strong>
+          <span>Az Anteiku hétköznapjai, és a harcok egyre mélyebb karakterekkel.</span>
+        </li>
+        <li class="reveal">
+          <div class="date">2018</div>
+          <strong>Tokyo Ghoul:re, folytatás</strong>
+          <span>A manga folytatása sötétebb fordulatokkal és új nézőpontokkal.</span>
+        </li>
+      </ol>
+      <h3 class="arcs-head reveal">Fontosabb szálak</h3>
+      <ul class="arcs">
+        <li class="reveal">Kaneki átalakulása és az első nagy szembenézés</li>
+        <li class="reveal">Az Anteiku és a ghoulok titkos közössége</li>
+        <li class="reveal">A CCG hadjáratai és belső konfliktusai</li>
+        <li class="reveal">Az Aogiri Fa felemelkedése</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- KVÍZ: KIHALLGATÁS -->
+  <section id="quiz" class="section">
+    <div class="wrap">
+      <div class="doc-head reveal">
+        <h2>Kihallgatás</h2>
+        <code>Vallomás, nyolc kérdés</code>
+      </div>
+      <div class="interrogation reveal">
+
+        <div id="quizIntro">
+          <p class="q-ask">Láttad már a Tokyo Ghoul animét?</p>
+          <p class="note">Válaszolj őszintén. Ezt a jegyzőkönyv is rögzíti.</p>
+          <div class="choice-row">
+            <button class="btn" id="seenYes">Igen, láttam</button>
+            <button class="btn alt" id="seenNo">Nem, még nem</button>
+          </div>
+        </div>
+
+        <div id="quizYes" class="hidden">
+          <p class="note">Rendben. Nézzük meg, mennyit jegyeztél meg.</p>
+          <div class="choice-row"><button class="btn" id="startQuiz">Vallomás kezdése</button></div>
+          <div id="quizBox" style="margin-top:1.8rem"></div>
+        </div>
+
+        <div id="quizNo" class="hidden recommend">
+          <h3>Ajánló</h3>
+          <p>A Tokyo Ghoul sötét, hangulatos sorozat, amely a hétköznapok és a borzongató világ kontrasztjára épül. Ha még nem láttad, az első évaddal érdemes kezdeni.</p>
+          <p>Nem kell előre semmit tudnod: a történet fokozatosan bontakozik ki, a karakterek pedig egyre összetettebbek lesznek.</p>
+          <div class="choice-row"><button class="btn alt" id="backIntro">Vissza</button></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="closed">LEZÁRVA</div>
+  <p><strong>Készítette: Póti László | Székely Milán</strong></p>
+</footer>
+
+<script>
+/* Zuhanó, széttépett akták: három mélységi sík */
+(function () {
+  const layer = document.getElementById('fall');
+  if (!layer) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tones = ['#d8cfbb', '#c9bea5', '#e6dcc0', '#b9ae93', '#ece4cb', '#a89e88'];
+  const planes = [
+    { scale: 0.45, speed: 0.35, blur: 2.2, opacity: 0.28, count: 7 },
+    { scale: 0.75, speed: 0.7, blur: 0.8, opacity: 0.45, count: 5 },
+    { scale: 0.9, speed: 1.2, blur: 0, opacity: 0.7, count: 3 }
+  ];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const pieces = [];
+
+  function tornClip() {
+    const top = [];
+    const bottom = [];
+    const steps = 9;
+    for (let i = 0; i <= steps; i++) {
+      const x = (i / steps) * 100;
+      top.push(x.toFixed(1) + '% ' + rnd(0, 7).toFixed(1) + '%');
+      bottom.push((100 - x).toFixed(1) + '% ' + rnd(93, 100).toFixed(1) + '%');
+    }
+    return 'polygon(' + top.concat(bottom).join(', ') + ')';
+  }
+
+  function place(p, anywhere) {
+    p.y = anywhere ? rnd(-p.h, innerHeight) : -p.h * p.plane.scale - rnd(40, 320);
+    p.baseX = rnd(-60, innerWidth + 60);
+  }
+
+  planes.forEach(plane => {
+    for (let n = 0; n < plane.count; n++) {
+      const el = document.createElement('div');
+      el.className = 'scrap';
+      const w = rnd(50, 105);
+      const env = Math.random() < 0.3;
+      const h = env ? w * 0.62 : w * rnd(0.6, 1.15);
+      const tone = tones[Math.floor(Math.random() * tones.length)];
+      el.style.width = w + 'px';
+      el.style.height = h + 'px';
+      el.style.background = 'repeating-linear-gradient(' + rnd(-12, 12).toFixed(1) + 'deg, rgba(40, 30, 20, .16) 0 1px, transparent 1px ' + Math.round(rnd(9, 15)) + 'px), ' + tone;
+      if (env) {
+        el.style.background = 'linear-gradient(to bottom right, transparent 48%, rgba(60, 45, 25, .22) 49%, transparent 51%), linear-gradient(to bottom left, transparent 48%, rgba(60, 45, 25, .22) 49%, transparent 51%), #cbbf9f';
+        el.style.outline = '1px solid rgba(60, 45, 25, .3)';
+        el.style.clipPath = 'none';
+      } else {
+        el.style.clipPath = tornClip();
+      }
+      el.style.opacity = plane.opacity;
+      el.style.filter = plane.blur ? 'blur(' + plane.blur + 'px)' : 'none';
+      layer.appendChild(el);
+      const p = { el: el, plane: plane, h: h, y: 0, baseX: 0, vy: plane.speed * rnd(0.5, 1.2), rot: rnd(-30, 30), vr: rnd(-0.35, 0.35), phase: rnd(0, Math.PI * 2), amp: rnd(10, 40) };
+      place(p, true);
+      pieces.push(p);
+    }
+  });
+
+  function update() {
+    for (const p of pieces) {
+      p.y += p.vy;
+      p.rot += p.vr;
+      p.phase += 0.008;
+      if (p.y > innerHeight + 60) place(p, false);
+      const x = p.baseX + Math.sin(p.phase) * p.amp;
+      p.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px, ' + p.y.toFixed(1) + 'px, 0) rotate(' + p.rot.toFixed(1) + 'deg) scale(' + p.plane.scale + ')';
+    }
+  }
+
+  function loop() {
+    update();
+    if (!reduce) requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* Navigáció és aktív fül */
+(function () {
+  const btn = document.getElementById('menuBtn');
+  const nav = document.getElementById('nav');
+
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }));
+
+  const map = {};
+  nav.querySelectorAll('a').forEach(a => { map[a.getAttribute('href').slice(1)] = a; });
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && map[e.target.id]) {
+        Object.values(map).forEach(l => l.classList.remove('active'));
+        map[e.target.id].classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+})();
+
+/* Görgetéskor megjelenő lapok */
+(function () {
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+
+/* Kihallgatás (kvíz) */
+(function () {
+  const questions = [
+    { q: 'Melyik kávézóban dolgozik Kaneki és Touka?', o: ['Anteiku', 'Cafe Lapin', 'Sakura Bistro', 'Tokyo Roast'], a: 0 },
+    { q: 'Ki változtatja ghoullá Kanekit a történet elején?', o: ['Touka Kirishima', 'Rize Kamishiro', 'Kishō Arima', 'Shuu Tsukiyama'], a: 1 },
+    { q: 'Mi a ghoulokat üldöző szervezet neve?', o: ['CCG', 'NSA', 'Interpol', 'ASTRA'], a: 0 },
+    { q: 'Mit fogyasztanak a ghoulok?', o: ['Emberi húst', 'Nyers halat', 'Gyümölcsöt', 'Sós snacket'], a: 0 },
+    { q: 'Ki Kaneki legjobb barátja a sorozat elején?', o: ['Hideyoshi Nagachika', 'Juuzou Suzuya', 'Nishiki Nishio', 'Kishō Arima'], a: 0 },
+    { q: 'Milyen színűvé válik a ghoulok szeme, ha éhesek vagy harcolnak?', o: ['Vörös', 'Kék', 'Zöld', 'Sárga'], a: 0 },
+    { q: 'Melyik szervezethez tartozik Eto Yoshimura?', o: ['Aogiri Fa', 'Anteiku', 'CCG', 'Kakuja Kör'], a: 0 },
+    { q: 'Ki írta és rajzolta a Tokyo Ghoul mangát?', o: ['Sui Ishida', 'Hajime Isayama', 'Koyoharu Gotouge', 'Kohei Horikoshi'], a: 0 }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const intro = $('quizIntro'), yes = $('quizYes'), no = $('quizNo'), box = $('quizBox');
+  let index = 0, score = 0;
+
+  function show(panel) {
+    [intro, yes, no].forEach(p => p.classList.add('hidden'));
+    panel.classList.remove('hidden');
+  }
+
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function start() {
+    index = 0;
+    score = 0;
+    render();
+  }
+
+  function render() {
+    box.replaceChildren();
+    const item = questions[index];
+
+    const progress = el('div', 'progress');
+    const bar = el('div', 'progress-bar');
+    progress.append(bar);
+    box.append(progress);
+    requestAnimationFrame(() => { bar.style.width = (index / questions.length) * 100 + '%'; });
+
+    const options = el('div', 'options');
+    item.o.forEach((text, i) => {
+      const b = el('button', 'option', text);
+      b.addEventListener('click', () => answer(i));
+      options.append(b);
+    });
+
+    box.append(
+      el('p', 'q-count', `${index + 1} / ${questions.length}. kérdés`),
+      el('h3', 'q-text', item.q),
+      options,
+      el('p', 'feedback')
+    );
+  }
+
+  function answer(i) {
+    const item = questions[index];
+    const buttons = box.querySelectorAll('.option');
+    const feedback = box.querySelector('.feedback');
+    buttons.forEach(b => (b.disabled = true));
+
+    if (i === item.a) {
+      score++;
+      buttons[i].classList.add('correct');
+      feedback.textContent = 'Helyes válasz. A jegyzőkönyv rögzíti.';
+      feedback.classList.add('good');
+    } else {
+      buttons[i].classList.add('wrong');
+      buttons[item.a].classList.add('correct');
+      feedback.textContent = 'Hazugság. A helyes válasz zölddel van jelölve.';
+      feedback.classList.add('bad');
+    }
+
+    const last = index === questions.length - 1;
+    const next = el('button', 'btn', last ? 'Jelentés lezárása' : 'Következő kérdés');
+    next.addEventListener('click', () => {
+      index++;
+      index < questions.length ? render() : result();
+    });
+    box.append(next);
+  }
+
+  function result() {
+    box.replaceChildren();
+    const total = questions.length;
+    let msg;
+    if (score >= 7) msg = 'Kiváló vallomás. Tokió sötét titkai nem állnak ellen neked.';
+    else if (score >= 4) msg = 'Elfogadható vallomás. Egy újabb nézéssel több részlet kerül elő.';
+    else msg = 'Hiányos vallomás. Ideje újranézni az ügyet.';
+
+    const retry = el('button', 'btn', 'Új kihallgatás');
+    retry.addEventListener('click', start);
+
+    const wrap = el('div', 'result');
+    wrap.append(
+      el('h3', null, 'Jelentés'),
+      el('div', 'score', `${score} / ${total}`),
+      el('p', null, `Eltalált válaszok: ${score} a ${total} kérdésből.`),
+      el('p', null, msg),
+      retry
+    );
+    box.append(wrap);
+  }
+
+  $('seenYes').addEventListener('click', () => show(yes));
+  $('seenNo').addEventListener('click', () => show(no));
+  $('backIntro').addEventListener('click', () => show(intro));
+  $('startQuiz').addEventListener('click', start);
+})();
+</script>
+</body>
+</html>
